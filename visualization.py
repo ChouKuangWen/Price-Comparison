@@ -20,8 +20,8 @@ def upload_image_to_imgur(client, chart_path):
 def price_chart(sorted_df, font_path, product, output_path='price_chart.png'):
     
     
-    # 加載中文字體：要先下載字體檔案
-    font = FontProperties(fname=font_path)
+    #使用中文字體：要先下載字體檔案，font_path 為字型檔路徑
+    font = FontProperties(fname="YuPearl-Light.ttf")
     
     top_10_df = sorted_df.head(10)
     
@@ -69,8 +69,7 @@ def price_chart(sorted_df, font_path, product, output_path='price_chart.png'):
 
     # 保存為 PNG 圖檔
     plt.savefig(output_path, bbox_inches = 'tight', pad_inches = 1, facecolor = (0.9608, 0.9725, 0.9804))  # 設置背景顏色
-    # 保存為 PNG 圖檔
-    #plt.savefig(output_path, bbox_inches='tight')
+    
 
     # 關閉圖表以釋放記憶體
     plt.close()

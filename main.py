@@ -12,15 +12,15 @@ import visualization
 app = Flask(__name__)
 
 # 設定 Channel access token 和 Channel secret
-line_bot_api = LineBotApi('rhubWHhjquO23Y+6Hrz9hsXYcBcGZWhBTsiBRu1wOFi7w83NigMZDq6YjmC96RXrFHcu7LB5QPMWhdo46SfsHHDDxCJxETHUrxQoFORo8Saibv4sdQM7f+C00XCEsciiam+fMvS5z+NhnlKIyG7/XQdB04t89/1O/w1cDnyilFU=')
-handler = WebhookHandler('8128532598efe4a8bdac39f90277bf62')
+line_bot_api = LineBotApi(os.getenv("YOUR_LINE_CHANNEL_ACCESS_TOKEN"))
+handler = WebhookHandler(os.getenv("YOUR_LINE_CHANNEL_SECRET"))
 
 # 設定 LIFF ID
-liffid = "2005676413-yKODjAxM"
+liffid = os.getenv("YOUR_LIFF_ID")
 
 # Imgur 設定
-client_id = '59ba09c97fa5199'
-client_secret = 'a199b01b33fa3d115258ad0b95bf4bb3247f9bd7'
+client_id = os.getenv("YOUR_IMGUR_CLIENT_ID")
+client_secret = os.getenv("YOUR_IMGUR_CLIENT_SECRET")
 imgur_client = ImgurClient(client_id, client_secret)
 
 
